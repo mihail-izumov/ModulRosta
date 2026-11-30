@@ -74,6 +74,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { withBase } from 'vitepress'
 
 interface Project {
   id: string
@@ -167,7 +168,7 @@ const nextLaunch = computed(() => {
 })
 
 function goToLaunches() {
-  window.location.href = '/launches'
+  window.location.href = withBase('/launches')
 }
 </script>
 
