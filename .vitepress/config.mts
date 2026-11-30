@@ -1,7 +1,9 @@
 import { defineConfig, DefaultTheme } from 'vitepress'
 import pkg from '../package.json' with { type: 'json' }
+import { prefixPublicAssets } from './prefix-assets.mjs'
 
 const { version } = pkg
+const siteBase = process.env.GITHUB_ACTIONS ? '/ModulRosta/' : '/'
 
 export default defineConfig({
   title: 'Модуль Роста',
@@ -18,7 +20,7 @@ export default defineConfig({
     ['script', { defer: '', 'data-domain': 'runscale.ru', src: 'https://plausible.io/js/pa-AwYkJ_iN6rooX5CCwAIQH.js' }],
     ['script', {}, `window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()`],
 
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/runscale_icon_2026.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${siteBase}runscale_icon_2026.svg` }],
     ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
@@ -349,7 +351,8 @@ export default defineConfig({
     .VPFooter .copyright{margin-top:2px!important}
     `]
   ],
-  base: process.env.GITHUB_ACTIONS ? '/ModulRosta/' : '/',
+  base: siteBase,
+  vite: { plugins: [prefixPublicAssets()] },
   outDir: '.vitepress/dist',
   description: 'Находим то, что другие упускают.',
   themeConfig: {

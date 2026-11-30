@@ -260,6 +260,8 @@ import { withBase } from 'vitepress'
 
 function asset(path?: string | null) {
   if (!path || !path.startsWith('/')) return path || ''
+  const base = withBase('/')
+  if (base !== '/' && path.startsWith(base)) return path
   return withBase(path)
 }
 
