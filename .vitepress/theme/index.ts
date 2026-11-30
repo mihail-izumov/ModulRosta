@@ -62,6 +62,7 @@ import MRLaunchPanel from '../main-page/MRLaunchPanel.vue'
 import DigitalSupremacyHero from '../main-page/DigitalSupremacyHero.vue'
 import MRRadarBadge from '../main-page/MRRadarBadge.vue'
 import LaunchTerminal from '../main-page/LaunchTerminal.vue'
+import ProductSlider from '../main-page/ProductSlider.vue'
 
 
 // Launches компоненты
@@ -133,7 +134,8 @@ export default {
     app.component('MRLaunchPanel', MRLaunchPanel)
     app.component('DigitalSupremacyHero', DigitalSupremacyHero)
     app.component('MRRadarBadge', MRRadarBadge)   
-    app.component('LaunchTerminal', LaunchTerminal)   
+    app.component('LaunchTerminal', LaunchTerminal)
+    app.component('ProductSlider', ProductSlider)   
     
   }
 }

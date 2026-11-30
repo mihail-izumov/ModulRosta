@@ -1,7 +1,12 @@
 <template>
   <DefaultLayout>
     <template #layout-top>
-      <slot name="layout-top" />
+      <SiteChrome part= "header" />
+      <slot name= "layout-top" />
+    </template>
+    <template #layout-bottom>
+      <SiteChrome part= "footer" />
+      <slot name= "layout-bottom" />
     </template>
   </DefaultLayout>
 </template>
@@ -10,6 +15,7 @@
 import { onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
+import SiteChrome from './SiteChrome.vue'
 
 const DefaultLayout = DefaultTheme.Layout
 const router = useRouter()
@@ -24,7 +30,7 @@ function createPreloader() {
 
   preloaderEl = document.createElement('div')
   preloaderEl.className = 'mr-preloader'
-  preloaderEl.innerHTML = '<div class="mr-preloader-ring"></div>'
+  preloaderEl.innerHTML = '<div class= "mr-preloader-ring"></div>'
   preloaderEl.style.opacity = '0'
   preloaderEl.style.pointerEvents = 'none'
   document.body.appendChild(preloaderEl)
@@ -102,7 +108,7 @@ onUnmounted(() => {
 }
 
 .mr-preloader-ring::before {
-  content: '';
+  content:'';
   position: absolute;
   inset: -1px;
   border-radius: 50%;

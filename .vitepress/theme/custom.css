@@ -1,11 +1,82 @@
+/* Палитра Модуля Роста. Снята со страницы «Модульные системы».
+   База сайта и навигации — зелёный. Акцент — оранжевый. */
+:root {
+  --mr-blue: #58a6ff;
+  --mr-green: #00ff88;
+  --mr-green-hover: #5dffb1;
+  --mr-green-pale: #b8ffde;
+  --mr-green-text: #9ee8c4;
+  --mr-green-dim: #6fbf9a;
+  --mr-green-mid: #3dffa6;
+  --mr-green-deep: #0d6b3c;
+  --mr-green-ink: #002816;
+  --mr-green-soft: rgba(0, 255, 136, 0.16);
+  --mr-green-soft-strong: rgba(0, 255, 136, 0.28);
+  --mr-coral: #ff5555;
+  --mr-orange: #ff8800;
+  --mr-yellow: #ffff55;
+  --mr-yellow-ink: #1a1600;
+
+  --vp-c-brand-1: var(--mr-green);
+  --vp-c-brand-2: var(--mr-green-hover);
+  --vp-c-brand-3: var(--mr-green);
+  --vp-c-brand-soft: var(--mr-green-soft);
+  --vp-c-text-2: var(--mr-green-text);
+  --vp-c-text-3: var(--mr-green-dim);
+  --vp-font-family-base: 'Manrope', sans-serif;
+  --vp-font-family-mono: 'Noto Sans Mono', ui-monospace, monospace;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+}
+.vp-doc p,
+.vp-doc li,
+.vp-doc td,
+.vp-doc blockquote {
+  font-family: 'Manrope', sans-serif;
+  text-transform: none;
+}
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.vp-doc h5,
+.vp-doc h6,
+.VPHero .name,
+.VPHero .text,
+.VPFeature .title {
+  font-family: 'Noto Sans Mono', ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.vp-doc h1,
+.VPHero .name {
+  color: var(--mr-green);
+}
+.VPSidebar,
+.VPDocAside,
+.VPDocFooter,
+.VPLocalNav,
+.VPButton,
+.mr-chrome,
+.mr-foot {
+  font-family: 'Noto Sans Mono', ui-monospace, monospace;
+}
+.VPDocFooter .title,
+.VPDocAside .outline-link,
+.VPLocalNavOutlineDropdown .outline-link {
+  text-transform: uppercase;
+}
+
 /* --- ВАШ ОРИГИНАЛЬНЫЙ КОД --- */
 .VPHero { position: relative; }
 .VPHero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3CradialGradient id='greenGlow' cx='65%25' cy='45%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%2322c55e' stop-opacity='0.6'/%3E%3Cstop offset='50%25' stop-color='%2316a34a' stop-opacity='0.4'/%3E%3Cstop offset='100%25' stop-color='%23052e16' stop-opacity='0.8'/%3E%3C/radialGradient%3E%3CradialGradient id='accent1' cx='80%25' cy='30%25' r='25%25'%3E%3Cstop offset='0%25' stop-color='%2334d399' stop-opacity='0.3'/%3E%3Cstop offset='100%25' stop-color='%23000000' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23greenGlow)'/%3E%3Crect width='100%25' height='100%25' fill='url(%23accent1)'/%3E%3C/svg%3E"); background-size: cover; background-position: center; filter: blur(50px); z-index: -1; }
 @media (min-width: 640px) { .VPHero::before { filter: blur(60px); } }
 @media (min-width: 960px) { .VPHero::before { filter: blur(70px); } }
-.VPButton.brand { background: #166534 !important; color: rgba(255, 255, 255, 0.8) !important; border: none !important; transition: all 0.3s ease !important; }
-.VPButton.brand:hover { background: #22c55e !important; color: #052e16 !important; box-shadow: 0 8px 25px rgba(34, 197, 94, 0.5) !important; transform: translateY(-2px); }
-.VPHero .name { background: linear-gradient(120deg, #22c55e 30%, #16a34a 70%) !important; -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important; }
+.VPButton.brand { background: #00ff88 !important; color: #002816 !important; border: none !important; transition: all 0.3s ease !important; }
+.VPButton.brand:hover { background: #5dffb1 !important; color: #002816 !important; box-shadow: none !important; transform: translateY(-2px); text-decoration: underline !important; }
+.VPHero .name { background: none !important; -webkit-text-fill-color: var(--mr-green) !important; color: var(--mr-green) !important; }
 .layout-home .VPFeature .title { color: #ffffff !important; }
 .layout-home .VPFeature .details { color: rgba(255, 255, 255, 0.85) !important; }
 .layout-home .VPFeature a:hover { color: #4ade80 !important; }
@@ -42,8 +113,8 @@
   padding: 2px 12px;
   border-radius: 16px;
   background: #282A2E;
-  border: 1px solid #bfff2a;
-  color: #bfff2a;
+  border: 1px solid #00ff88;
+  color: #00ff88;
   font-weight: 500;
   font-size: 0.875em;
   line-height: 1.5;
@@ -54,8 +125,8 @@
 
 .signal-badge:hover {
   background: #282A2E;
-  border-color: #bfff2a;
-  color: #bfff2a;
+  border-color: #00ff88;
+  color: #00ff88;
   box-shadow: none;
 }
 
@@ -120,4 +191,120 @@
 
 .fullwidth-page .vp-doc {
   padding: 0 !important;
+}
+
+/* Шрифты. Сначала моноширинный набор на всё, затем роли поверх него.
+   Иначе виджеты со своим font-family оставляют Inter и JetBrains. */
+body,
+body * {
+  font-family: 'Noto Sans Mono', ui-monospace, monospace !important;
+}
+body :is(h1),
+.VPHero .name {
+  font-family: 'Noto Sans Mono', ui-monospace, monospace !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.02em;
+}
+body :is(h2, h3, h4, h5, h6),
+.custom-block-title,
+.VPHero .text,
+.VPFeature .title,
+.vp-doc th {
+  font-family: 'Noto Sans Mono', ui-monospace, monospace !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.02em;
+}
+.vp-doc :is(p, li, td, dd, blockquote),
+.vp-doc :is(p, li, td, dd, blockquote) :is(a, strong, b, em, i, span, u, mark, small, abbr, time, sup, sub) {
+  font-family: 'Manrope', sans-serif !important;
+  font-weight: 400;
+  text-transform: none !important;
+  letter-spacing: 0;
+}
+.vp-doc :is(p, li, td, dd, blockquote) :is(strong, b) {
+  font-family: 'Manrope', sans-serif !important;
+  font-weight: 700 !important;
+}
+.vp-doc :is(code, kbd, samp),
+.vp-doc pre,
+.vp-doc pre * {
+  font-family: 'Noto Sans Mono', ui-monospace, monospace !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: 0;
+}
+
+/* Переключатель страниц: без подчёркивания, рамка замкнута со всех сторон */
+.VPContent .VPDocFooter a.pager-link,
+.vp-doc .VPDocFooter a.pager-link,
+.VPDoc .VPDocFooter a.pager-link,
+.VPDocFooter .pager-link,
+.VPDocFooter .pager-link .desc,
+.VPDocFooter .pager-link .title {
+  text-decoration: none !important;
+}
+.VPDocFooter .pager-link,
+.VPDocFooter .pager-link:hover {
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 12px;
+  color: inherit !important;
+}
+.VPDocFooter .pager-link:hover {
+  border-color: var(--mr-green) !important;
+}
+.VPDocFooter .pager-link .desc {
+  color: var(--mr-green-text) !important;
+}
+.VPDocFooter .pager-link .title {
+  color: var(--mr-green) !important;
+}
+
+/* «На этой странице» не показываем */
+.VPDoc .aside,
+.VPDocAsideOutline,
+.VPLocalNavOutlineDropdown {
+  display: none !important;
+}
+.VPDoc.has-aside .content-container {
+  max-width: none;
+}
+
+/* Решётка слева от заголовка при наведении */
+.vp-doc .header-anchor,
+.vp-doc :is(h1, h2, h3, h4, h5, h6):hover .header-anchor,
+.vp-doc :is(h1, h2, h3, h4, h5, h6) .header-anchor:focus {
+  display: none !important;
+  opacity: 0 !important;
+}
+.vp-doc .header-anchor::before {
+  content: none !important;
+}
+
+/* «На этой странице»: правый край текста растворяется в фоне */
+.VPLocalNavOutlineDropdown .items {
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+}
+.VPLocalNavOutlineDropdown .items .outline,
+.VPLocalNavOutlineDropdown .items .VPDocOutlineItem,
+.VPLocalNavOutlineDropdown .items .outline-link {
+  max-width: 100%;
+  min-width: 0;
+}
+.VPLocalNavOutlineDropdown .outline-link,
+.VPLocalNavOutlineDropdown .top-link {
+  text-decoration: none !important;
+}
+.VPLocalNavOutlineDropdown .outline-link {
+  text-overflow: clip;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 56px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 56px), transparent 100%);
+}
+
+@media (max-width: 960px) {
+  .VPLocalNav.fixed {
+    display: none !important;
+  }
 }

@@ -4,12 +4,12 @@ import pkg from '../package.json' with { type: 'json' }
 const { version } = pkg
 
 export default defineConfig({
-  title: 'Модуль Роста®',
+  title: 'Модуль Роста',
   appearance: 'force-dark',
   locales: {
     '/': {
       lang: 'ru-RU',
-      title: 'Модуль Роста®',
+      title: 'Модуль Роста',
       description: 'Находим то, что другие упускают.',
     },
   },
@@ -22,7 +22,7 @@ export default defineConfig({
     ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
-    ['link', { href: 'https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&display=swap', rel: 'stylesheet' }],
+    ['link', { href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500;600;700&display=swap', rel: 'stylesheet' }],
     ['script', {}, `
     (function() {
       function createFooterContent() {
@@ -46,19 +46,12 @@ export default defineConfig({
         });
         html += '</div></div>';
         html += '<div style="margin-top: 24px; text-align: center;">';
-        html += '<div style="color: white; font-size: 14px; font-family: Exo 2, Inter, sans-serif;">Расти по своим правилам.</div>';
-        html += '<div style="color: var(--vp-c-text-2); margin-top: 4px; font-size: 14px; text-align: center; font-family: Exo 2, Inter, sans-serif;">© Модуль Роста®</div>';
+        html += '<div style="color: white; font-size: 14px; font-family: Noto Sans Mono, ui-monospace, monospace;">Расти по своим правилам.</div>';
+        html += '<div style="color: var(--vp-c-text-2); margin-top: 4px; font-size: 14px; text-align: center; font-family: Noto Sans Mono, ui-monospace, monospace;">© Модуль Роста</div>';
         return html;
       }
       function replaceFooter() {
-        var footer = document.querySelector('.VPFooter');
-        if (!footer) {
-          footer = document.createElement('footer');
-          footer.className = 'VPFooter';
-          document.body.appendChild(footer);
-        }
-        footer.innerHTML = createFooterContent();
-        footer.style.paddingBottom = '30px';
+        return;
       }
       function updateApplyLinkTarget() {
         var applyLinks = document.querySelectorAll('.VPSocialLink[aria-label="login-link"]');
@@ -117,23 +110,76 @@ export default defineConfig({
     .VPFeature .link-text{color:var(--vp-c-brand-1)}
     a.VPFeature.link:hover .title,a.VPFeature.link:hover .link-text{color:var(--vp-c-brand-2)}
     html:not(.dark) .VPFeature{background-color:#202124!important;border-color:#3c3c3c!important}
-    html:not(.dark) .VPFeature .title{color:#C5F946!important}
+    html:not(.dark) .VPFeature .title{color:#00ff88!important}
     html:not(.dark) .VPFeature .details{color:rgba(235,235,245,.6)!important}
-    html:not(.dark) .VPFeature .link-text{color:#347b6c!important}
-    html:not(.dark) .VPFeature .link-text .icon{fill:#347b6c!important}
+    html:not(.dark) .VPFeature .link-text{color:#00ff88!important}
+    html:not(.dark) .VPFeature .link-text .icon{fill:#00ff88!important}
     html:not(.dark) a.VPFeature.link:hover{background-color:#2f2f2f!important;border-color:#555!important}
     
     :root{
-      --vp-c-brand-1:#347b6c;
-      --vp-c-brand-2:#C5F946;
-      --vp-c-brand-3:#347b6c;
-      --vp-c-brand-soft:rgba(52,123,108,.14);
-      --vp-c-bg-mute:rgba(52,123,108,.1);
-      --vp-c-bg-soft:rgba(52,123,108,.1);
-      --vp-c-divider:rgba(52,123,108,.2);
-      --vp-c-gutter:rgba(52,123,108,.1);
-      --vp-c-text-2:#b3b3b3;
+      --vp-c-brand-1:#00ff88;
+      --vp-c-brand-2:#5dffb1;
+      --vp-c-brand-3:#00ff88;
+      --vp-c-brand-soft:rgba(0,255,136,.16);
+      --vp-c-bg-mute:#16181c;
+      --vp-c-bg-soft:#16181c;
+      --vp-c-divider:rgba(255,255,255,.08);
+      --vp-c-gutter:#16181c;
+      --vp-c-text-2:#9ee8c4;
+      --vp-c-text-3:#6fbf9a;
     }
+    .vp-doc a, .VPDoc a, .VPContent a{
+      color:#00ff88!important;
+      text-decoration:underline!important;
+      text-underline-offset:3px;
+    }
+    .vp-doc a:hover, .VPDoc a:hover, .VPContent a:hover{
+      color:#5dffb1!important;
+      text-decoration:underline!important;
+    }
+    .VPContent a.project-button,
+    .VPContent a.user-card-button,
+    .VPContent a.card-button,
+    .VPContent a.btn-calc{
+      color:#002816!important;
+      text-decoration:none!important;
+    }
+    .VPContent a.project-button:hover,
+    .VPContent a.user-card-button:hover,
+    .VPContent a.card-button:hover,
+    .VPContent a.btn-calc:hover{
+      color:#002816!important;
+      text-decoration:none!important;
+    }
+    .VPSidebar .link:hover .text,
+    .VPSidebar .is-active > .item > .link .text{
+      color:#00ff88!important;
+      text-decoration:underline;
+      text-underline-offset:3px;
+    }
+    .VPSidebar .link:hover .text{color:#5dffb1!important}
+    .VPLocalNavOutlineDropdown .items,
+    .VPLocalNavOutlineDropdown .header,
+    .VPLocalNavOutlineDropdown .outline{
+      background:#1b1b1f!important;
+      opacity:1!important;
+    }
+    .VPLocalNavOutlineDropdown .items{
+      z-index:80;
+      border:1px solid rgba(255,255,255,.12)!important;
+      box-shadow:none!important;
+    }
+    .user-card-button, .btn-calc:not(:disabled), .project-button, .card-button{
+      background:#00ff88!important;
+      color:#002816!important;
+    }
+    .user-card-button:hover, .btn-calc:not(:disabled):hover, .project-button:hover, .card-button:hover{
+      background:#5dffb1!important;
+      color:#002816!important;
+      text-decoration:underline!important;
+    }
+    .icon-green{color:#00ff88!important}
+    .status-growing{color:#00ff88!important;background:rgba(0,255,136,.15)!important;border-color:rgba(0,255,136,.35)!important}
     
     .VPNavBarTitle .logo{height:32px!important;width:auto!important}
     
@@ -147,7 +193,7 @@ export default defineConfig({
     .VPMenu .VPMenuLink a:hover span,.VPFlyout .VPMenuLink a:hover span{color:#000!important}
     .VPMenuLink a.active span,.VPLink.link.active span{color:#ff8800!important}
     .VPNavScreen .VPNavScreenMenuLink:hover{color:#ff8800!important}
-    .VPNavScreen .VPNavScreenMenuGroup .button-text{color:#fff!important;text-transform:uppercase!important;letter-spacing:1px!important;font-family:'Exo 2','Inter',sans-serif!important}
+    .VPNavScreen .VPNavScreenMenuGroup .button-text{color:#fff!important;text-transform:uppercase!important;letter-spacing:1px!important;font-family:'Noto Sans Mono',ui-monospace,monospace!important}
     .VPNavScreen .VPNavScreenMenuGroup.open .button-text{color:#ff8800!important}
     .VPNavScreen .VPNavScreenMenuGroup .item a:hover{color:#ff8800!important}
     .VPNavScreen .VPNavScreenMenuGroup .bb-chevron-wrap svg{stroke:#ff8800!important}
@@ -176,7 +222,7 @@ export default defineConfig({
     .VPMenu .VPMenuItem .text,
     .VPFlyout .VPMenuItem .text,
     .VPMenuGroup .title {
-      font-family: 'Exo 2', 'Inter', sans-serif !important;
+      font-family: 'Noto Sans Mono', ui-monospace, monospace !important;
       text-transform: uppercase !important;
       letter-spacing: 1px !important;
     }
@@ -186,7 +232,7 @@ export default defineConfig({
     .footer-row,
     .footer-row a,
     .VPFooter {
-      font-family: 'Exo 2', 'Inter', sans-serif !important;
+      font-family: 'Noto Sans Mono', ui-monospace, monospace !important;
     }
     
     @media (min-width:961px){
@@ -223,7 +269,7 @@ export default defineConfig({
         color:#ff8800!important;
         font-size:16px!important;
         font-weight:500!important;
-        font-family:'Exo 2','Inter',sans-serif!important;
+        font-family:'Noto Sans Mono',ui-monospace,monospace!important;
         letter-spacing:1px!important;
         border-radius:9999px!important;
         padding:18px!important;
@@ -261,7 +307,7 @@ export default defineConfig({
     .VPSocialLink[aria-label="login-link"]::after{
       content:"СТАРТ";
       font-size:14px;
-      font-family:'Exo 2','Inter',sans-serif;
+      font-family:'Noto Sans Mono',ui-monospace,monospace;
       font-weight:500;
       letter-spacing:1px;
       text-transform:uppercase;
@@ -307,9 +353,11 @@ export default defineConfig({
   outDir: '.vitepress/dist',
   description: 'Находим то, что другие упускают.',
   themeConfig: {
-    logo: { src: '/runscale_logo_2026_2.svg', alt: 'Модуль Роста®' },
+    logo: { src: '/runscale_logo_2026_2.svg', alt: 'Модуль Роста' },
     siteTitle: false,
-    sidebarMenuLabel: 'Меню',
+    sidebarMenuLabel: 'Больше',
+    aside: false,
+    outline: false,
     outlineTitle: 'На этой странице',
     returnToTopLabel: 'Наверх',
     docFooter: {
@@ -337,12 +385,6 @@ export default defineConfig({
     },
     nav: nav(),
     socialLinks: [
-      { 
-        icon: { 
-          svg: '<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Telegram</title><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="currentColor"/></svg>' 
-        }, 
-        link: 'https://t.me/runscale' 
-      },
       { icon: 'github', link: '/book-my-launch', ariaLabel: 'login-link' }
     ],
   }
@@ -351,20 +393,21 @@ export default defineConfig({
 function nav(): DefaultTheme.NavItem[] {
   return [
     { text: 'Запуски', link: '/launches' },
-    { 
-      text: 'Модульные системы', items: [
-        { text: 'Чекап', link: '/checkup/overview' },
-        { text: 'Радар', link: '/radar/overview' },
-        { text: 'Актив', link: '/aktiv/index' },
-        { text: 'Сигнал', link: 'https://cffx.ru', target: '_blank' }
+    {
+      text: 'Системы', items: [
+        { text: 'Модульные системы', link: '/systems/modular' },
+        { text: 'Ранскеил', link: 'https://runscale.ru/', target: '_blank' },
+        { text: 'Актив', link: '/aktiv/index' }
       ]
     },
-    { 
+    {
       text: 'Компания', items: [
         { text: 'Кто мы', link: '/about/company' },
         { text: 'Метод', link: '/method/overview' },
         { text: 'Технологии', link: '/technology/overview' },
-        { text: 'Клиенты', link: '/clients/list' }
+        { text: 'Клиенты', link: '/clients/list' },
+        { text: 'Журнал', link: '/journal/contents/overview' },
+        { text: 'Контакт', link: '/about/contacts' }
       ]
     }
   ]
