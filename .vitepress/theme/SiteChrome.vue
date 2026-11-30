@@ -2,7 +2,7 @@
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, withBase } from 'vitepress'
 
-defineProps({
+const props = defineProps({
   part: { type: String, default:'header' },
 })
 
@@ -70,9 +70,11 @@ function groupOn(items) {
 }
 
 function onDoc(event) {
+  if (props.part !== 'header') return
   const target = event.target
   if (!(target instanceof Element)) return
-  if (!target.closest('.mr-chrome')) close()
+  if (target.closest('.modal') || target.closest('.mr-chrome')) return
+  close()
 }
 
 function onKey(event) {
@@ -119,7 +121,7 @@ onUnmounted(() => {
       <nav class= "menu" aria-label= "Разделы">
         <a class= "item" :class= "{ on: isOn('/launches') }" :href= "to('/launches')">Запуски</a>
         <div class= "drop" :class= "{ on: groupOn(systems) }" @mouseenter= "show('systems')" @mouseleave= "hide('systems')">
-          <button type= "button" :aria-expanded= "open === 'systems'" @click= "toggle('systems')">Системы</button>
+          <button type= "button" :aria-expanded= "open === 'systems'" @click.stop= "toggle('systems')">Системы</button>
           <div class= "panel">
             <a
               v-for= "item in systems"
@@ -134,7 +136,7 @@ onUnmounted(() => {
           </div>
         </div>
         <div class= "drop" :class= "{ on: groupOn(company) }" @mouseenter= "show('company')" @mouseleave= "hide('company')">
-          <button type= "button" :aria-expanded= "open === 'company'" @click= "toggle('company')">Компания</button>
+          <button type= "button" :aria-expanded= "open === 'company'" @click.stop= "toggle('company')">Компания</button>
           <div class= "panel">
             <a v-for= "item in company" :key= "item.href" :class= "{ on: isOn(item.href) }" :aria-current= "isOn(item.href) ? 'page' : undefined" :href= "to(item.href)" @click= "close">{{ item.text }}</a>
           </div>
@@ -144,7 +146,7 @@ onUnmounted(() => {
       <button class= "burger" type= "button" :aria-expanded= "mobile" @click.stop= "mobile = !mobile">Меню</button>
     </header>
 
-    <div v-if= "mobile" class= "modal" role= "dialog" aria-modal= "true" aria-label= "Меню">
+    <div v-if= "mobile" class= "modal" role= "dialog" aria-modal= "true" aria-label= "Меню" @click.stop>
       <div class= "modal-bar">
         <a class= "brand" :href= "to('/')" aria-label= "Модуль Роста, на главную" @click= "close">
           <img :src= "to('/runscale_logo_2026_2.svg')" alt= "" />
@@ -156,7 +158,7 @@ onUnmounted(() => {
       <div class= "modal-body">
         <a class= "row" :href= "to('/launches')" @click= "close">Запуски</a>
         <div class= "rule"></div>
-        <button class= "row" type= "button" :aria-expanded= "open === 'systems'" @click= "toggle('systems')">
+        <button class= "row" type= "button" :aria-expanded= "open === 'systems'" @click.stop= "toggle('systems')">
           Системы
           <svg class= "pm" viewBox= "0 0 44 44" aria-hidden= "true">
             <circle cx= "22" cy= "22" r= "20" fill= "none" stroke= "currentColor" stroke-width= "1.8"/>
@@ -177,7 +179,7 @@ onUnmounted(() => {
           >{{ item.text }}</a>
         </div>
         <div class= "rule"></div>
-        <button class= "row" type= "button" :aria-expanded= "open === 'company'" @click= "toggle('company')">
+        <button class= "row" type= "button" :aria-expanded= "open === 'company'" @click.stop= "toggle('company')">
           Компания
           <svg class= "pm" viewBox= "0 0 44 44" aria-hidden= "true">
             <circle cx= "22" cy= "22" r= "20" fill= "none" stroke= "currentColor" stroke-width= "1.8"/>
@@ -202,7 +204,7 @@ onUnmounted(() => {
         <nav class= "menu" aria-label= "Разделы">
           <a class= "item" :class= "{ on: isOn('/launches') }" :href= "to('/launches')">Запуски</a>
           <div class= "drop" :class= "{ on: groupOn(systems) }" @mouseenter= "show('systems-s')" @mouseleave= "hide('systems-s')">
-            <button type= "button" :aria-expanded= "open === 'systems-s'" @click= "toggle('systems-s')">Системы</button>
+            <button type= "button" :aria-expanded= "open === 'systems-s'" @click.stop= "toggle('systems-s')">Системы</button>
             <div class= "panel">
               <a
                 v-for= "item in systems"
@@ -217,7 +219,7 @@ onUnmounted(() => {
             </div>
           </div>
           <div class= "drop" :class= "{ on: groupOn(company) }" @mouseenter= "show('company-s')" @mouseleave= "hide('company-s')">
-            <button type= "button" :aria-expanded= "open === 'company-s'" @click= "toggle('company-s')">Компания</button>
+            <button type= "button" :aria-expanded= "open === 'company-s'" @click.stop= "toggle('company-s')">Компания</button>
             <div class= "panel">
               <a v-for= "item in company" :key= "item.href" :class= "{ on: isOn(item.href) }" :aria-current= "isOn(item.href) ? 'page' : undefined" :href= "to(item.href)" @click= "close">{{ item.text }}</a>
             </div>
