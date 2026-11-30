@@ -19,7 +19,7 @@
         <button :class="['mr-filter-btn', { active: activeFilter === 'orbit' }]" @click="filterStatus('orbit')"><span class="mr-dot green"></span>Запущен <span class="mr-count">({{ countByStatus('Запущен') }})</span></button>
         <button :class="['mr-filter-btn', { active: activeFilter === 'grounded' }]" @click="filterStatus('grounded')"><span class="mr-dot gray"></span>Отложен <span class="mr-count">({{ countByStatus('Отложен') }})</span></button>
         <button :class="['mr-identity-btn', { active: identityMode }]" @click="toggleIdentityMode">
-          <span class="mr-identity-btn-icon" style="-webkit-mask-image: url(/icons/orxaos-icon.svg); mask-image: url(/icons/orxaos-icon.svg);"></span>
+          <span class="mr-identity-btn-icon" :style="{ WebkitMaskImage: `url(${asset('/icons/orxaos-icon.svg')})`, maskImage: `url(${asset('/icons/orxaos-icon.svg')})` }"></span>
           Бренды
         </button>
       </div>
@@ -29,7 +29,7 @@
         <template v-for="(project, index) in filteredProjects" :key="project.id">
           <div v-if="index < 5" :class="['mr-history-row', { hidden: !isVisible(project) }]">
             <div :class="['mr-history-logo', getStatusClass(project.status), { branded: project.logo }]" @click="openDetails(project.id)">
-              <div v-if="project.logo" class="mr-logo-mask" :style="{ '-webkit-mask-image': `url(${project.logo})`, 'mask-image': `url(${project.logo})` }"></div>
+              <div v-if="project.logo" class="mr-logo-mask" :style="{ '-webkit-mask-image': `url(${asset(project.logo)})`, 'mask-image': `url(${asset(project.logo)})` }"></div>
               <svg v-else xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
             </div>
             <div class="mr-history-info">
@@ -64,7 +64,7 @@
           <template v-for="project in accordionProjects" :key="project.id">
             <div :class="['mr-history-row', { hidden: !isVisible(project) }]">
               <div :class="['mr-history-logo', getStatusClass(project.status), { branded: project.logo }]" @click="openDetails(project.id)">
-                <div v-if="project.logo" class="mr-logo-mask" :style="{ '-webkit-mask-image': `url(${project.logo})`, 'mask-image': `url(${project.logo})` }"></div>
+                <div v-if="project.logo" class="mr-logo-mask" :style="{ '-webkit-mask-image': `url(${asset(project.logo)})`, 'mask-image': `url(${asset(project.logo)})` }"></div>
                 <svg v-else xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
               </div>
               <div class="mr-history-info">
@@ -108,7 +108,7 @@
         <div class="mr-identity-grid">
           <div v-for="project in mrBrandedProjects" :key="project.id" class="mr-identity-card" @click="openDetails(project.id)">
             <div class="mr-identity-logo">
-              <div v-if="project.logo" class="mr-identity-logo-mask" :style="{ '-webkit-mask-image': `url(${project.logo})`, 'mask-image': `url(${project.logo})` }"></div>
+              <div v-if="project.logo" class="mr-identity-logo-mask" :style="{ '-webkit-mask-image': `url(${asset(project.logo)})`, 'mask-image': `url(${asset(project.logo)})` }"></div>
               <svg v-else xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
             </div>
             <div class="mr-identity-name">{{ project.subtitle }}</div>
@@ -129,7 +129,7 @@
             <div class="mr-gallery-slider">
               <div v-for="(img, idx) in currentProject?.images" :key="idx" class="mr-gallery-item" @click="expandImage(idx)">
                 <span v-if="!isMediaLoaded(img.src)" class="mr-media-loading">Загрузка...</span>
-                <img :src="img.src" :alt="currentProject?.title" :class="['mr-gallery-img', { loaded: isMediaLoaded(img.src) }]" @load="onMediaLoad(img.src)" />
+                <img :src="asset(img.src)" :alt="currentProject?.title" :class="['mr-gallery-img', { loaded: isMediaLoaded(img.src) }]" @load="onMediaLoad(img.src)" />
               </div>
             </div>
           </div>
@@ -139,7 +139,7 @@
           <div class="mr-expanded-content">
             <div class="mr-expanded-image">
               <span v-if="!isMediaLoaded('exp_' + currentProject?.images[expandedImageIndex]?.src)" class="mr-media-loading">Загрузка...</span>
-              <img :src="currentProject?.images[expandedImageIndex]?.src" :alt="currentProject?.title" :class="['mr-expanded-img', { loaded: isMediaLoaded('exp_' + currentProject?.images[expandedImageIndex]?.src) }]" @load="onMediaLoad('exp_' + currentProject?.images[expandedImageIndex]?.src)" />
+              <img :src="asset(currentProject?.images[expandedImageIndex]?.src)" :alt="currentProject?.title" :class="['mr-expanded-img', { loaded: isMediaLoaded('exp_' + currentProject?.images[expandedImageIndex]?.src) }]" @load="onMediaLoad('exp_' + currentProject?.images[expandedImageIndex]?.src)" />
             </div>
             <button class="mr-expanded-back" @click="closeExpandedImage">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
@@ -162,7 +162,7 @@
             <div class="mr-details-gallery-grid">
               <div v-for="(vid, idx) in currentProject?.videos" :key="'mv'+idx" :class="['mr-details-gallery-item', 'mr-details-gallery-video', { active: modalVideoIdx === idx }]" @click="modalVideoIdx = modalVideoIdx === idx ? null : idx">
                 <span v-if="vid.poster && !isMediaLoaded('mv_' + vid.poster)" class="mr-media-loading">Загрузка...</span>
-                <img v-if="vid.poster" :src="vid.poster" :alt="currentProject?.title" :class="['mr-details-gallery-thumb', { loaded: isMediaLoaded('mv_' + vid.poster) }]" @load="onMediaLoad('mv_' + vid.poster)" />
+                <img v-if="vid.poster" :src="asset(vid.poster)" :alt="currentProject?.title" :class="['mr-details-gallery-thumb', { loaded: isMediaLoaded('mv_' + vid.poster) }]" @load="onMediaLoad('mv_' + vid.poster)" />
                 <div v-if="modalVideoIdx !== idx" class="mr-details-gallery-play"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="rgba(255,85,85,0.6)"/><path d="M13 10L22 16L13 22V10Z" fill="#fff"/></svg></div>
                 <span v-else class="mr-details-gallery-close-label">Закрыть</span>
               </div>
@@ -170,7 +170,7 @@
             <div :class="['mr-details-accordion', { open: modalVideoIdx !== null }]">
               <div class="mr-details-accordion-inner">
                 <div class="mr-details-video-player">
-                  <video v-if="modalVideoIdx !== null" :key="modalVideoIdx" :src="currentProject?.videos[modalVideoIdx]?.src" :poster="currentProject?.videos[modalVideoIdx]?.poster" controls playsinline class="mr-details-video-el"></video>
+                  <video v-if="modalVideoIdx !== null" :key="modalVideoIdx" :src="asset(currentProject?.videos[modalVideoIdx]?.src)" :poster="asset(currentProject?.videos[modalVideoIdx]?.poster)" controls playsinline class="mr-details-video-el"></video>
                 </div>
               </div>
             </div>
@@ -215,7 +215,7 @@
               <div class="mr-details-gallery-grid">
                 <div v-for="(vid, idx) in currentProject?.videos" :key="'v'+idx" :class="['mr-details-gallery-item', 'mr-details-gallery-video', { active: detailsVideoIdx === idx }]" @click="detailsVideoIdx = detailsVideoIdx === idx ? null : idx; detailsExpandedIdx = null">
                   <span v-if="vid.poster && !isMediaLoaded(vid.poster)" class="mr-media-loading">Загрузка...</span>
-                  <img v-if="vid.poster" :src="vid.poster" :alt="currentProject?.title" :class="['mr-details-gallery-thumb', { loaded: isMediaLoaded(vid.poster) }]" @load="onMediaLoad(vid.poster)" />
+                  <img v-if="vid.poster" :src="asset(vid.poster)" :alt="currentProject?.title" :class="['mr-details-gallery-thumb', { loaded: isMediaLoaded(vid.poster) }]" @load="onMediaLoad(vid.poster)" />
                   <div v-if="detailsVideoIdx !== idx" class="mr-details-gallery-play"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="rgba(255,85,85,0.6)"/><path d="M13 10L22 16L13 22V10Z" fill="#fff"/></svg></div>
                   <span v-else class="mr-details-gallery-close-label">Закрыть</span>
                 </div>
@@ -223,7 +223,7 @@
               <div :class="['mr-details-accordion', { open: detailsVideoIdx !== null }]">
                 <div class="mr-details-accordion-inner">
                   <div class="mr-details-video-player">
-                    <video v-if="detailsVideoIdx !== null" :key="detailsVideoIdx" :src="currentProject?.videos[detailsVideoIdx]?.src" :poster="currentProject?.videos[detailsVideoIdx]?.poster" controls playsinline class="mr-details-video-el"></video>
+                    <video v-if="detailsVideoIdx !== null" :key="detailsVideoIdx" :src="asset(currentProject?.videos[detailsVideoIdx]?.src)" :poster="asset(currentProject?.videos[detailsVideoIdx]?.poster)" controls playsinline class="mr-details-video-el"></video>
                   </div>
                 </div>
               </div>
@@ -234,14 +234,14 @@
               <div class="mr-details-gallery-grid">
                 <div v-for="(img, idx) in currentProject?.images" :key="'i'+idx" :class="['mr-details-gallery-item', { active: detailsExpandedIdx === idx }]" @click="detailsExpandedIdx = detailsExpandedIdx === idx ? null : idx; detailsVideoIdx = null">
                   <span v-if="!isMediaLoaded(img.src)" class="mr-media-loading">Загрузка...</span>
-                  <img :src="img.src" :alt="currentProject?.title" :class="['mr-details-gallery-thumb', { loaded: isMediaLoaded(img.src) }]" @load="onMediaLoad(img.src)" />
+                  <img :src="asset(img.src)" :alt="currentProject?.title" :class="['mr-details-gallery-thumb', { loaded: isMediaLoaded(img.src) }]" @load="onMediaLoad(img.src)" />
                 </div>
               </div>
               <div :class="['mr-details-accordion', { open: detailsExpandedIdx !== null }]">
                 <div class="mr-details-accordion-inner">
                   <div class="mr-details-expanded-image">
                     <span v-if="detailsExpandedIdx !== null && !isMediaLoaded('d_' + currentProject?.images[detailsExpandedIdx]?.src)" class="mr-media-loading">Загрузка...</span>
-                    <img v-if="detailsExpandedIdx !== null" :key="detailsExpandedIdx" :src="currentProject?.images[detailsExpandedIdx]?.src" :alt="currentProject?.title" :class="['mr-details-expanded-img', { loaded: isMediaLoaded('d_' + currentProject?.images[detailsExpandedIdx]?.src) }]" @load="onMediaLoad('d_' + currentProject?.images[detailsExpandedIdx]?.src)" />
+                    <img v-if="detailsExpandedIdx !== null" :key="detailsExpandedIdx" :src="asset(currentProject?.images[detailsExpandedIdx]?.src)" :alt="currentProject?.title" :class="['mr-details-expanded-img', { loaded: isMediaLoaded('d_' + currentProject?.images[detailsExpandedIdx]?.src) }]" @load="onMediaLoad('d_' + currentProject?.images[detailsExpandedIdx]?.src)" />
                   </div>
                 </div>
               </div>
@@ -256,6 +256,12 @@
 
 <script setup lang="ts">
 import { ref, computed, reactive } from 'vue'
+import { withBase } from 'vitepress'
+
+function asset(path?: string | null) {
+  if (!path || !path.startsWith('/')) return path || ''
+  return withBase(path)
+}
 
 interface MediaImage { src: string }
 interface MediaVideo { src: string; poster: string }
