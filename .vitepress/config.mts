@@ -349,7 +349,7 @@ export default defineConfig({
     .VPFooter .copyright{margin-top:2px!important}
     `]
   ],
-  base: '/',
+  base: process.env.GITHUB_ACTIONS ? '/ModulRosta/' : '/',
   outDir: '.vitepress/dist',
   description: 'Находим то, что другие упускают.',
   themeConfig: {

@@ -1,12 +1,13 @@
 <script setup>
 import { onMounted, onUnmounted, ref, watch } from 'vue'
-import { useRoute } from 'vitepress'
+import { useRoute, withBase } from 'vitepress'
 
 defineProps({
   part: { type: String, default:'header' },
 })
 
 const route = useRoute()
+const to = (href) => withBase(href)
 const stuck = ref(false)
 const far = ref(false)
 const open = ref('')
@@ -106,24 +107,24 @@ onUnmounted(() => {
 <template>
   <footer v-if= "part === 'footer'" class= "mr-foot">
     <span>Модуль Роста © 2026</span>
-    <a href= "/terms">Условия использования</a>
-    <a href= "/about/contacts">Контакт</a>
+    <a :href= "to('/terms')">Условия использования</a>
+    <a :href= "to('/about/contacts')">Контакт</a>
   </footer>
 
   <div v-else class= "mr-chrome">
     <header class= "bar">
-      <a class= "brand" href= "/" aria-label= "Модуль Роста, на главную">
-        <img src= "/runscale_logo_2026_2.svg" alt= "" />
+      <a class= "brand" :href= "to('/')" aria-label= "Модуль Роста, на главную">
+        <img :src= "to('/runscale_logo_2026_2.svg')" alt= "" />
       </a>
       <nav class= "menu" aria-label= "Разделы">
-        <a class= "item" :class= "{ on: isOn('/launches') }" href= "/launches">Запуски</a>
+        <a class= "item" :class= "{ on: isOn('/launches') }" :href= "to('/launches')">Запуски</a>
         <div class= "drop" :class= "{ on: groupOn(systems) }" @mouseenter= "show('systems')" @mouseleave= "hide('systems')">
           <button type= "button" :aria-expanded= "open === 'systems'" @click= "toggle('systems')">Системы</button>
           <div class= "panel">
             <a
               v-for= "item in systems"
               :key= "item.href"
-              :href= "item.href"
+              :href= "item.blank ? item.href : to(item.href)"
               :target= "item.blank ?'_blank' : undefined"
               :rel= "item.blank ?'noopener noreferrer' : undefined"
               :class= "{ on: !item.blank && isOn(item.href) }"
@@ -135,25 +136,25 @@ onUnmounted(() => {
         <div class= "drop" :class= "{ on: groupOn(company) }" @mouseenter= "show('company')" @mouseleave= "hide('company')">
           <button type= "button" :aria-expanded= "open === 'company'" @click= "toggle('company')">Компания</button>
           <div class= "panel">
-            <a v-for= "item in company" :key= "item.href" :class= "{ on: isOn(item.href) }" :aria-current= "isOn(item.href) ? 'page' : undefined" :href= "item.href" @click= "close">{{ item.text }}</a>
+            <a v-for= "item in company" :key= "item.href" :class= "{ on: isOn(item.href) }" :aria-current= "isOn(item.href) ? 'page' : undefined" :href= "to(item.href)" @click= "close">{{ item.text }}</a>
           </div>
         </div>
       </nav>
-      <a class= "start" href= "/book-my-launch">Старт</a>
+      <a class= "start" :href= "to('/book-my-launch')">Старт</a>
       <button class= "burger" type= "button" :aria-expanded= "mobile" @click.stop= "mobile = !mobile">Меню</button>
     </header>
 
     <div v-if= "mobile" class= "modal" role= "dialog" aria-modal= "true" aria-label= "Меню">
       <div class= "modal-bar">
-        <a class= "brand" href= "/" aria-label= "Модуль Роста, на главную" @click= "close">
-          <img src= "/runscale_logo_2026_2.svg" alt= "" />
+        <a class= "brand" :href= "to('/')" aria-label= "Модуль Роста, на главную" @click= "close">
+          <img :src= "to('/runscale_logo_2026_2.svg')" alt= "" />
         </a>
         <button class= "modal-x" type= "button" aria-label= "Закрыть меню" @click= "close">
           <svg viewBox= "0 0 44 44" aria-hidden= "true"><path d= "M14 14 L30 30 M30 14 L14 30" fill= "none" stroke= "currentColor" stroke-width= "2.4" stroke-linecap= "round"/></svg>
         </button>
       </div>
       <div class= "modal-body">
-        <a class= "row" href= "/launches" @click= "close">Запуски</a>
+        <a class= "row" :href= "to('/launches')" @click= "close">Запуски</a>
         <div class= "rule"></div>
         <button class= "row" type= "button" :aria-expanded= "open === 'systems'" @click= "toggle('systems')">
           Системы
@@ -167,7 +168,7 @@ onUnmounted(() => {
           <a
             v-for= "item in systems"
             :key= "item.href"
-            :href= "item.href"
+            :href= "item.blank ? item.href : to(item.href)"
             :target= "item.blank ?'_blank' : undefined"
             :rel= "item.blank ?'noopener noreferrer' : undefined"
             :class= "{ on: !item.blank && isOn(item.href) }"
@@ -185,9 +186,9 @@ onUnmounted(() => {
           </svg>
         </button>
         <div v-if= "open === 'company'" class= "nest">
-          <a v-for= "item in company" :key= "item.href" :class= "{ on: isOn(item.href) }" :aria-current= "isOn(item.href) ? 'page' : undefined" :href= "item.href" @click= "close">{{ item.text }}</a>
+          <a v-for= "item in company" :key= "item.href" :class= "{ on: isOn(item.href) }" :aria-current= "isOn(item.href) ? 'page' : undefined" :href= "to(item.href)" @click= "close">{{ item.text }}</a>
         </div>
-        <a class= "start modal-start" href= "/book-my-launch" @click= "close">Старт</a>
+        <a class= "start modal-start" :href= "to('/book-my-launch')" @click= "close">Старт</a>
       </div>
     </div>
 
@@ -195,18 +196,18 @@ onUnmounted(() => {
 
     <div class= "sticky" :class= "{ show: stuck }" :inert= "!stuck">
       <div class= "pill">
-        <a class= "brand" href= "/" aria-label= "Модуль Роста, на главную">
-          <img src= "/runscale_logo_2026_2.svg" alt= "" />
+        <a class= "brand" :href= "to('/')" aria-label= "Модуль Роста, на главную">
+          <img :src= "to('/runscale_logo_2026_2.svg')" alt= "" />
         </a>
         <nav class= "menu" aria-label= "Разделы">
-          <a class= "item" :class= "{ on: isOn('/launches') }" href= "/launches">Запуски</a>
+          <a class= "item" :class= "{ on: isOn('/launches') }" :href= "to('/launches')">Запуски</a>
           <div class= "drop" :class= "{ on: groupOn(systems) }" @mouseenter= "show('systems-s')" @mouseleave= "hide('systems-s')">
             <button type= "button" :aria-expanded= "open === 'systems-s'" @click= "toggle('systems-s')">Системы</button>
             <div class= "panel">
               <a
                 v-for= "item in systems"
                 :key= "item.href"
-                :href= "item.href"
+                :href= "item.blank ? item.href : to(item.href)"
                 :target= "item.blank ?'_blank' : undefined"
                 :rel= "item.blank ?'noopener noreferrer' : undefined"
                 :class= "{ on: !item.blank && isOn(item.href) }"
@@ -218,11 +219,11 @@ onUnmounted(() => {
           <div class= "drop" :class= "{ on: groupOn(company) }" @mouseenter= "show('company-s')" @mouseleave= "hide('company-s')">
             <button type= "button" :aria-expanded= "open === 'company-s'" @click= "toggle('company-s')">Компания</button>
             <div class= "panel">
-              <a v-for= "item in company" :key= "item.href" :class= "{ on: isOn(item.href) }" :aria-current= "isOn(item.href) ? 'page' : undefined" :href= "item.href" @click= "close">{{ item.text }}</a>
+              <a v-for= "item in company" :key= "item.href" :class= "{ on: isOn(item.href) }" :aria-current= "isOn(item.href) ? 'page' : undefined" :href= "to(item.href)" @click= "close">{{ item.text }}</a>
             </div>
           </div>
         </nav>
-        <a class= "start" href= "/book-my-launch">Старт</a>
+        <a class= "start" :href= "to('/book-my-launch')">Старт</a>
       </div>
     </div>
   </div>

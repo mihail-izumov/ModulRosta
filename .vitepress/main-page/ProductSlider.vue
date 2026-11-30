@@ -30,7 +30,7 @@
         />
         <a
           class="open no-icon"
-          :href="card.href"
+          :href="cardHref(card.href)"
           :target="card.same ? undefined : '_blank'"
           :rel="card.same ? undefined : 'noopener noreferrer'"
           :aria-label="card.same ? `Открыть «${titleOf(card)}»` : `Открыть сайт «${titleOf(card)}» в новом окне`"
@@ -57,6 +57,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { withBase } from 'vitepress'
 import CardFigure from './CardFigure.vue'
 
 type Art = 'track' | 'focus' | 'ultra' | 'bugfix' | 'honest' | 'aktiv'
@@ -160,6 +161,10 @@ const travelEase = 'cubic-bezier(0.22, 1, 0.36, 1)'
 
 function titleOf(card: Card) {
   return card.lines.join(' ')
+}
+
+function cardHref(href: string) {
+  return href.startsWith('/') ? withBase(href) : href
 }
 
 function reduced() {
