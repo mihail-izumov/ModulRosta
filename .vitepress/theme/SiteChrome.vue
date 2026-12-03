@@ -115,7 +115,7 @@ onUnmounted(() => {
 
   <div v-else class= "mr-chrome">
     <header class= "bar">
-      <a class= "brand" :href= "to('/')" aria-label= "Модуль Роста, на главную">
+      <a class= "brand" href= "https://ultra.stage.runscale.ru/" aria-label= "Модуль Роста">
         <img :src= "to('/runscale_logo_2026_2.svg')" alt= "" />
       </a>
       <nav class= "menu" aria-label= "Разделы">
@@ -148,7 +148,7 @@ onUnmounted(() => {
 
     <div v-if= "mobile" class= "modal" role= "dialog" aria-modal= "true" aria-label= "Меню" @click.stop>
       <div class= "modal-bar">
-        <a class= "brand" :href= "to('/')" aria-label= "Модуль Роста, на главную" @click= "close">
+        <a class= "brand" href= "https://ultra.stage.runscale.ru/" aria-label= "Модуль Роста" @click= "close">
           <img :src= "to('/runscale_logo_2026_2.svg')" alt= "" />
         </a>
         <button class= "modal-x" type= "button" aria-label= "Закрыть меню" @click= "close">
@@ -198,7 +198,7 @@ onUnmounted(() => {
 
     <div class= "sticky" :class= "{ show: stuck }" :inert= "!stuck">
       <div class= "pill">
-        <a class= "brand" :href= "to('/')" aria-label= "Модуль Роста, на главную">
+        <a class= "brand" href= "https://ultra.stage.runscale.ru/" aria-label= "Модуль Роста">
           <img :src= "to('/runscale_logo_2026_2.svg')" alt= "" />
         </a>
         <nav class= "menu" aria-label= "Разделы">
