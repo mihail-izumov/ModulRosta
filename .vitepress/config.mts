@@ -3,7 +3,7 @@ import pkg from '../package.json' with { type: 'json' }
 import { prefixPublicAssets } from './prefix-assets.mjs'
 
 const { version } = pkg
-const siteBase = process.env.GITHUB_ACTIONS ? '/ModulRosta/' : '/'
+const siteBase = '/'
 
 export default defineConfig({
   title: 'Модуль Роста',
@@ -17,7 +17,7 @@ export default defineConfig({
   },
   head: [
     /* === Plausible Analytics === */
-    ['script', { defer: '', 'data-domain': 'runscale.ru', src: 'https://plausible.io/js/pa-AwYkJ_iN6rooX5CCwAIQH.js' }],
+    ['script', { defer: '', 'data-domain': 'gderost.ru', src: 'https://plausible.io/js/pa-AwYkJ_iN6rooX5CCwAIQH.js' }],
     ['script', {}, `window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()`],
 
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${siteBase}runscale_icon_2026.svg` }],
