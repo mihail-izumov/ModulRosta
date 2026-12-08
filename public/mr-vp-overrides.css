@@ -1,0 +1,249 @@
+.VPSwitchAppearance{display:none!important}
+.VPHero .name,.VPHero .text,.VPHero .tagline{color:white!important}
+.VPHero .tagline a{color:var(--vp-c-brand-2)!important;text-decoration:none;transition:all .3s ease}
+.VPHero .tagline a:hover{color:var(--vp-c-brand-1)!important;text-decoration:underline}
+.VPHero .VPButton{background-color:var(--vp-c-brand-1)!important;border-color:var(--vp-c-brand-1)!important;color:white!important;transition:all .3s ease;text-decoration:none!important}
+.VPHero .VPButton:hover{background-color:var(--vp-c-brand-2)!important;border-color:var(--vp-c-brand-2)!important;color:#000!important;transform:translateY(-2px);text-decoration:none!important}
+.VPContent a{color:var(--vp-c-brand-2);text-decoration:none;border-bottom:1px solid transparent;transition:all .3s ease}
+.VPContent a:hover{color:var(--vp-c-brand-1);border-bottom-color:var(--vp-c-brand-1)}
+.VPFeature .title,.VPFeature .link-text{transition:color .25s ease-in-out}
+.VPFeature .link-text{color:var(--vp-c-brand-1)}
+a.VPFeature.link:hover .title,a.VPFeature.link:hover .link-text{color:var(--vp-c-brand-2)}
+html:not(.dark) .VPFeature{background-color:#202124!important;border-color:#3c3c3c!important}
+html:not(.dark) .VPFeature .title{color:#00ff88!important}
+html:not(.dark) .VPFeature .details{color:rgba(235,235,245,.6)!important}
+html:not(.dark) .VPFeature .link-text{color:#00ff88!important}
+html:not(.dark) .VPFeature .link-text .icon{fill:#00ff88!important}
+html:not(.dark) a.VPFeature.link:hover{background-color:#2f2f2f!important;border-color:#555!important}
+
+:root{
+  --vp-c-brand-1:#00ff88;
+  --vp-c-brand-2:#5dffb1;
+  --vp-c-brand-3:#00ff88;
+  --vp-c-brand-soft:rgba(0,255,136,.16);
+  --vp-c-bg-mute:#16181c;
+  --vp-c-bg-soft:#16181c;
+  --vp-c-divider:rgba(255,255,255,.08);
+  --vp-c-gutter:#16181c;
+  --vp-c-text-2:#9ee8c4;
+  --vp-c-text-3:#6fbf9a;
+}
+.vp-doc a, .VPDoc a, .VPContent a{
+  color:#00ff88!important;
+  text-decoration:underline!important;
+  text-underline-offset:3px;
+}
+.vp-doc a:hover, .VPDoc a:hover, .VPContent a:hover{
+  color:#5dffb1!important;
+  text-decoration:underline!important;
+}
+.VPContent a.project-button,
+.VPContent a.user-card-button,
+.VPContent a.card-button,
+.VPContent a.btn-calc{
+  color:#002816!important;
+  text-decoration:none!important;
+}
+.VPContent a.project-button:hover,
+.VPContent a.user-card-button:hover,
+.VPContent a.card-button:hover,
+.VPContent a.btn-calc:hover{
+  color:#002816!important;
+  text-decoration:none!important;
+}
+.VPSidebar .link:hover .text,
+.VPSidebar .is-active > .item > .link .text{
+  color:#00ff88!important;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.VPSidebar .link:hover .text{color:#5dffb1!important}
+.VPLocalNavOutlineDropdown .items,
+.VPLocalNavOutlineDropdown .header,
+.VPLocalNavOutlineDropdown .outline{
+  background:#1b1b1f!important;
+  opacity:1!important;
+}
+.VPLocalNavOutlineDropdown .items{
+  z-index:80;
+  border:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:none!important;
+}
+.user-card-button, .btn-calc:not(:disabled), .project-button, .card-button{
+  background:#00ff88!important;
+  color:#002816!important;
+}
+.user-card-button:hover, .btn-calc:not(:disabled):hover, .project-button:hover, .card-button:hover{
+  background:#5dffb1!important;
+  color:#002816!important;
+  text-decoration:underline!important;
+}
+.icon-green{color:#00ff88!important}
+.status-growing{color:#00ff88!important;background:rgba(0,255,136,.15)!important;border-color:rgba(0,255,136,.35)!important}
+
+.VPNavBarTitle .logo{height:32px!important;width:auto!important}
+
+/* ═══ Nav hover: amber ═══ */
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink:hover{color:#000!important;background:#ff8800!important}
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink.active{color:#ff8800!important;background:transparent!important}
+.VPNavBar .VPNavBarMenu .VPFlyout.active > button .text{color:#ff8800!important}
+.VPNavBar .VPNavBarMenu .VPFlyout > button:hover{background:#ff8800!important}
+.VPNavBar .VPNavBarMenu .VPFlyout > button:hover .text{color:#000!important}
+.VPMenu .VPMenuLink a:hover,.VPFlyout .VPMenuLink a:hover{background-color:#ff8800!important}
+.VPMenu .VPMenuLink a:hover span,.VPFlyout .VPMenuLink a:hover span{color:#000!important}
+.VPMenuLink a.active span,.VPLink.link.active span{color:#ff8800!important}
+.VPNavScreen .VPNavScreenMenuLink:hover{color:#ff8800!important}
+.VPNavScreen .VPNavScreenMenuGroup .button-text{color:#fff!important;text-transform:uppercase!important;letter-spacing:1px!important;font-family:'Noto Sans Mono',ui-monospace,monospace!important}
+.VPNavScreen .VPNavScreenMenuGroup.open .button-text{color:#ff8800!important}
+.VPNavScreen .VPNavScreenMenuGroup .item a:hover{color:#ff8800!important}
+.VPNavScreen .VPNavScreenMenuGroup .bb-chevron-wrap svg{stroke:#ff8800!important}
+
+/* ═══ External link icon: bigger, amber ═══ */
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink .vpi-external-link,
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink svg.icon{width:14px!important;height:14px!important;color:#ff8800!important;fill:#ff8800!important;margin-left:4px!important}
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink:hover .vpi-external-link,
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink:hover svg.icon{color:#000!important;fill:#000!important}
+.vpi-external-link{color:#ff8800!important;width:14px!important;height:14px!important}
+.VPNavBarMenuLink .text-icon,.VPNavScreenMenuLink .text-icon{color:#ff8800!important;width:16px!important;height:16px!important}
+.VPNavBarMenuLink:hover .text-icon{color:#000!important}
+
+/* ═══ Dropdown alignment fix ═══ */
+.VPNavBar .VPNavBarMenu .VPFlyout .VPMenu{right:0!important;left:auto!important;transform:none!important;min-width:180px!important}
+.VPNavBar .VPNavBarMenu .VPFlyout{position:relative!important}
+
+/* ═══ Exo 2 for nav ═══ */
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink,
+.VPNavBar .VPNavBarMenu .VPFlyout > button .text,
+.VPNavScreen .VPNavScreenMenuLink,
+.VPNavScreen .VPNavScreenMenuGroup .title,
+.VPNavScreen .VPNavScreenMenuGroup .item a,
+.VPMenu .VPMenuLink .text,
+.VPFlyout .VPMenuLink .text,
+.VPMenu .VPMenuItem .text,
+.VPFlyout .VPMenuItem .text,
+.VPMenuGroup .title {
+  font-family: 'Noto Sans Mono', ui-monospace, monospace !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+}
+
+/* ═══ Exo 2 for footer ═══ */
+.custom-footer-links,
+.footer-row,
+.footer-row a,
+.VPFooter {
+  font-family: 'Noto Sans Mono', ui-monospace, monospace !important;
+}
+
+@media (min-width:961px){
+  .VPNavBar .content{gap:0!important}
+  .VPNavBarMenu{margin-right:0!important}
+  .VPNavBarSocialLinks{min-width:auto!important;justify-content:flex-end!important;gap:16px!important;margin-left:0!important;flex-shrink:0!important}
+  .VPSocialLink:not(:last-child){margin-right:4px!important}
+}
+
+@media (max-width:960px) and (min-width:769px){
+  .VPNavBar .content{gap:0!important}
+  .VPNavBarMenu{margin-right:0!important}
+  .VPNavBarSocialLinks{margin-left:4px!important;gap:12px!important;flex-shrink:0!important}
+  .VPSocialLink:not(:last-child){margin-right:2px!important}
+}
+
+@media (max-width:768px){
+  .VPNavBar .VPNavBarSocialLinks{display:none!important}
+  .VPNavScreen{overflow-y:auto!important}
+  .VPNavScreen .VPNavScreenMenu{padding-bottom:16px!important}
+  .VPNavScreen .VPNavScreenSocialLinks,.VPNavScreen .VPNavScreenAppearance{margin:16px!important;padding:16px!important;border:1px solid var(--vp-c-divider)!important;border-radius:8px!important;background:var(--vp-c-bg-soft)!important}
+  .VPNavScreen .VPNavScreenAppearance{display:none!important}
+  .VPNavScreen .VPNavScreenSocialLinks{display:flex!important;flex-direction:column!important;gap:12px!important}
+  .VPNavScreen .VPSocialLink{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;background:transparent!important;border-radius:0!important;border:none!important;transition:all .3s ease!important;text-decoration:none!important}
+  .VPNavScreen .VPSocialLink:hover{background:transparent!important;border-color:transparent!important}
+  .VPNavScreen .VPSocialLink[aria-label="login-link"]::after{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    content:"СТАРТ"!important;
+    background:transparent!important;
+    border:1.5px solid #ff8800!important;
+    color:#ff8800!important;
+    font-size:16px!important;
+    font-weight:500!important;
+    font-family:'Noto Sans Mono',ui-monospace,monospace!important;
+    letter-spacing:1px!important;
+    border-radius:9999px!important;
+    padding:18px!important;
+    margin:0!important;
+    height:52px!important;
+    min-height:52px!important;
+    text-transform:uppercase!important;
+    transition:all .3s ease!important;
+  }
+  .VPNavScreen .VPSocialLink[aria-label="login-link"]:hover::after{
+    background:#ff8800!important;
+    color:#000!important;
+  }
+  .footer-row{flex-direction:column!important;gap:8px!important}
+  .dot-separator{display:none!important}
+  /* ═══ Mobile menu +/× icons: orange, 2x bigger ═══ */
+  .VPNavScreen .VPNavScreenMenuGroup button .vpi-plus,
+  .VPNavScreen .VPNavScreenMenuGroup button .vpi-chevron-down,
+  .VPNavScreen .VPNavScreenMenuGroup button .vpi-chevron-right,
+  .VPNavScreen .VPNavScreenMenuGroup .button-icon,
+  .VPNavScreen .VPNavScreenMenuGroup button svg{
+    color:#ff8800!important;
+    fill:#ff8800!important;
+    stroke:#ff8800!important;
+    width:24px!important;
+    height:24px!important;
+    transition:all .3s ease!important;
+  }
+}
+
+.VPSocialLink .vpi-social-github{display:none!important}
+.VPSocialLink{width:auto!important;height:auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important}
+
+/* ═══ БРОНЬ ЗАПУСКА — amber button ═══ */
+.VPSocialLink[aria-label="login-link"]::after{
+  content:"СТАРТ";
+  font-size:14px;
+  font-family:'Noto Sans Mono',ui-monospace,monospace;
+  font-weight:500;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:#ff8800;
+  padding:8px 20px;
+  border-radius:9999px;
+  background:transparent;
+  border:1.5px solid #ff8800;
+  transition:all 0.3s ease;
+  white-space:nowrap;
+  margin:0;
+  flex-shrink:0;
+}
+.VPSocialLink[aria-label="login-link"]:hover::after{
+  background:#ff8800;
+  color:#000;
+  box-shadow:0 0 20px rgba(255,136,0,0.3);
+  transform:translateY(-1px);
+}
+
+/* ═══ Telegram icon: 2x bigger, white passive → orange active ═══ */
+.VPSocialLinks .VPSocialLink:not([aria-label="login-link"]) svg {
+  width: 40px !important;
+  height: 40px !important;
+  fill: #fff !important;
+  color: #fff !important;
+  transition: all 0.3s ease !important;
+}
+.VPSocialLinks .VPSocialLink:not([aria-label="login-link"]):hover svg {
+  fill: #ff8800 !important;
+  color: #ff8800 !important;
+}
+
+.custom-footer-links{display:flex;flex-direction:column;gap:3px;align-items:center}
+.footer-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.footer-row a{color:var(--vp-c-text-2);text-decoration:none;transition:color .3s ease}
+.footer-row a:hover{color:var(--vp-c-brand)}
+.dot-separator{color:var(--vp-c-text-3);font-weight:bold}
+.VPFooter .copyright{margin-top:2px!important}
