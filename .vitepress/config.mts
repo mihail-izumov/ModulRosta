@@ -10,7 +10,46 @@ const HOME_OG_TITLE = 'Доступные цифровые системы'
 const HOME_OG_DESCRIPTION =
   'Ваш партнер по технологиям. Помогаем бизнесу с высоким потенциалом обрести ясность, построить автономную систему управления и выйти на траекторию устойчивого роста.'
 const HOME_OG_URL = 'https://gderost.ru/'
-const HOME_OG_IMAGE = 'https://gderost.ru/og-icon.png'
+const HOME_OG_IMAGE = 'https://gderost.ru/og-share-v2.png'
+const HOME_META_DESCRIPTION = HOME_OG_DESCRIPTION
+
+function escapeHtmlAttr(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+}
+
+/** Главная для бота Telegram: тот же каркас head, что у 0err.ru (app/index.html). */
+function buildLeanHomeHtml(code: string): string {
+  const appScript = code.match(/<script type="module" src="([^"]+)"><\/script>/)?.[1]
+  const styleSheet = code.match(/<link rel="preload stylesheet" href="([^"]+)" as="style">/)?.[1]
+  if (!appScript || !styleSheet) return code
+
+  const appDiv = code.match(/<div id="app">[\s\S]*?<\/div>/)?.[0] ?? '<div id="app"></div>'
+  const vpData = code.match(/<script>window\.__VP_HASH_MAP__[\s\S]*?<\/script>/)?.[0] ?? ''
+  const teleports = code.match(/<body>([\s\S]*?)<div id="app">/)?.[1] ?? '\n    '
+  const desc = escapeHtmlAttr(HOME_META_DESCRIPTION)
+
+  return `<!doctype html>
+<html lang="ru" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/runscale_icon_2026.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="${desc}" />
+    ${homeOpenGraphHead()}
+    <title>${HOME_OG_SITE_NAME}</title>
+    <link rel="stylesheet" href="${styleSheet}" />
+    <link rel="stylesheet" href="/vp-icons.css" />
+    <link rel="stylesheet" href="/mr-vp-overrides.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Noto+Sans+Mono:wght@400;500;600;700&amp;display=swap" />
+  </head>
+  <body>${teleports}
+    ${appDiv}
+    ${vpData}
+    <script type="module" src="${appScript}"><\/script>
+    <script defer src="/mr-nav-boot.js"><\/script>
+  </body>
+</html>`
+}
 
 /** Как в app/index.html на 0err.ru: charset, затем OG, без twitter. */
 function homeOpenGraphHead(): string {
@@ -28,9 +67,6 @@ function homeOpenGraphHead(): string {
   ].join('\n    ')
 }
 
-const HOME_OG_BLOCK_RE =
-  /<meta property="og:type"[\s\S]*?<meta property="og:locale" content="ru_RU" \/>\s*\n?/m
-
 export default defineConfig({
   title: 'Модуль Роста',
   appearance: 'force-dark',
@@ -42,108 +78,21 @@ export default defineConfig({
     },
   },
   head: [
-    /* === Plausible Analytics === */
-    ['script', { defer: '', 'data-domain': 'gderost.ru', src: 'https://plausible.io/js/pa-AwYkJ_iN6rooX5CCwAIQH.js' }],
-    ['script', {}, `window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()`],
-
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${siteBase}runscale_icon_2026.svg` }],
     ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     ['link', { href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500;600;700&display=swap', rel: 'stylesheet' }],
-    ['script', {}, `
-    (function() {
-      function createFooterContent() {
-        var links = [
-          { text: 'Журнал', href: '/journal/contents/overview' },
-          { text: 'Контакт', href: '/about/contacts' },
-          { text: 'Условия использования', href: '/terms' },
-          { text: 'Телеграм-канал', href: 'https://t.me/runScale', target: '_blank' },
-          { text: 'Система', href: '/system/overview' }
-        ];
-        var html = '<hr style="border: 0; border-top: 1px solid var(--vp-c-divider); margin: 24px 0;">';
-        html += '<div class="custom-footer-links"><div class="footer-row">';
-        links.slice(0, 3).forEach(function(link, i) {
-          if (i > 0) html += '<span class="dot-separator">•</span>';
-          html += '<a href="' + link.href + '"' + (link.target ? ' target="' + link.target + '" rel="noopener noreferrer"' : '') + '>' + link.text + '</a>';
-        });
-        html += '</div><div class="footer-row">';
-        links.slice(3).forEach(function(link, i) {
-          if (i > 0) html += '<span class="dot-separator">•</span>';
-          html += '<a href="' + link.href + '"' + (link.target ? ' target="' + link.target + '" rel="noopener noreferrer"' : '') + '>' + link.text + '</a>';
-        });
-        html += '</div></div>';
-        html += '<div style="margin-top: 24px; text-align: center;">';
-        html += '<div style="color: white; font-size: 14px; font-family: Noto Sans Mono, ui-monospace, monospace;">Расти по своим правилам.</div>';
-        html += '<div style="color: var(--vp-c-text-2); margin-top: 4px; font-size: 14px; text-align: center; font-family: Noto Sans Mono, ui-monospace, monospace;">© Модуль Роста</div>';
-        return html;
-      }
-      function replaceFooter() {
-        return;
-      }
-      function updateApplyLinkTarget() {
-        var applyLinks = document.querySelectorAll('.VPSocialLink[aria-label="login-link"]');
-        applyLinks.forEach(function(applyLink) {
-          applyLink.href = '/book-my-launch';
-          applyLink.setAttribute('target', '_self');
-          applyLink.removeAttribute('rel');
-          var newLink = document.createElement('a');
-          newLink.href = '/book-my-launch';
-          newLink.className = applyLink.className;
-          newLink.setAttribute('aria-label', 'login-link');
-          newLink.setAttribute('target', '_self');
-          Array.from(applyLink.attributes).forEach(function(attr) {
-            if (attr.name !== 'href' && attr.name !== 'target' && attr.name !== 'rel') {
-              newLink.setAttribute(attr.name, attr.value);
-            }
-          });
-          applyLink.parentNode.replaceChild(newLink, applyLink);
-        });
-      }
-      /* Plausible: клик по кнопке «Бронь запуска» в навбаре.
-         Делегированный listener на document (capture) — переживает
-         пересоздание ноды в updateApplyLinkTarget (ссылка клонируется)
-         и SPA-навигацию VitePress. Вешается один раз при инициализации. */
-      document.addEventListener('click', function(e) {
-        var el = e.target;
-        var link = el && el.closest ? el.closest('.VPSocialLink[aria-label="login-link"]') : null;
-        if (link && window.plausible) window.plausible('Бронь запуска (навбар)');
-      }, true);
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function() { replaceFooter(); updateApplyLinkTarget(); });
-      } else { replaceFooter(); updateApplyLinkTarget(); }
-      window.addEventListener('load', function() { replaceFooter(); updateApplyLinkTarget(); });
-      setTimeout(function() { replaceFooter(); updateApplyLinkTarget(); }, 1000);
-      setTimeout(function() { replaceFooter(); updateApplyLinkTarget(); }, 2000);
-      var lastUrl = location.href;
-      new MutationObserver(function() {
-        var url = location.href;
-        if (url !== lastUrl) {
-          lastUrl = url;
-          setTimeout(function() { replaceFooter(); updateApplyLinkTarget(); }, 100);
-        }
-      }).observe(document, { subtree: true, childList: true });
-    })();
-    `],
     ['link', { rel: 'stylesheet', href: `${siteBase}mr-vp-overrides.css` }],
+    ['script', { defer: '', src: `${siteBase}mr-nav-boot.js` }],
   ],
   base: siteBase,
   vite: { plugins: [prefixPublicAssets()] },
   outDir: '.vitepress/dist',
   description: 'Находим то, что другие упускают.',
   transformHtml(code, _id, { pageData }) {
-    if (pageData.relativePath !== 'index.md') return
-    let html = code.replace('<html lang="en-US"', '<html lang="ru"')
-    html = html.replace(HOME_OG_BLOCK_RE, '')
-    html = html.replace(HOME_OG_BLOCK_RE, '')
-    const og = homeOpenGraphHead()
-    if (!html.includes('property="og:image"')) {
-      html = html.replace(
-        /(<meta name="description" content="[^"]*">)\s*\n/,
-        `$1\n    ${og}\n`,
-      )
-    }
-    return html
+    if (pageData.relativePath === 'index.md') return buildLeanHomeHtml(code)
+    return code.replace('<html lang="en-US"', '<html lang="ru"')
   },
   themeConfig: {
     logo: { src: '/runscale_logo_2026_2.svg', alt: 'Модуль Роста' },
