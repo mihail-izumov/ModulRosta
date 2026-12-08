@@ -60,7 +60,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import CardFigure from './CardFigure.vue'
 
-type Art = 'track' | 'focus' | 'ultra' | 'bugfix' | 'honest' | 'aktiv'
+type Art = 'track' | 'focus' | 'ultra' | 'fun' | 'bugfix' | 'honest' | 'aktiv'
 
 interface Card {
   id: string
@@ -124,6 +124,17 @@ const cards: Card[] = [
     art: 'ultra',
   },
   {
+    id: 'fun',
+    lines: ['Ранскеил', 'Фан'],
+    lead: 'Игровая бизнес-машина.',
+    note: 'Прогноз выручки, состояние аппаратов, кассовая дисциплина и задачи команды работают как единая система. Не нужно проверять камеры или гадать, как закроется месяц.',
+    tags: ['Быстрый старт', 'без ручного управления'],
+    href: 'https://fun.runscale.ru/',
+    color: paper,
+    ink,
+    art: 'fun',
+  },
+  {
     id: 'aktiv',
     lines: ['Актив'],
     lead: 'Терминал инвестора.',
@@ -181,19 +192,19 @@ function wait(ms: number) {
 function fitFigures() {
   const deck = root.value
   if (!deck) return
-  const ultra = deck.querySelector<SVGElement>('.fig.ultra')
-  const head = ultra?.closest<HTMLElement>('.head')
-  const card = ultra?.closest<HTMLElement>('.card')
+  const figure = deck.querySelector<SVGElement>('.fig.ultra, .fig.fun')
+  const head = figure?.closest<HTMLElement>('.head')
+  const card = figure?.closest<HTMLElement>('.card')
   const title = head?.querySelector<HTMLElement>('.name')
   const arrow = head?.querySelector<HTMLElement>('.open')
-  if (!ultra || !head || !card || !title || !arrow) return
+  if (!figure || !head || !card || !title || !arrow) return
   const headStyle = getComputedStyle(head)
   const padX = parseFloat(headStyle.paddingLeft) + parseFloat(headStyle.paddingRight)
   const padY = parseFloat(headStyle.paddingTop) + parseFloat(headStyle.paddingBottom)
   const gap = parseFloat(headStyle.columnGap) || 0
-  const figGap = parseFloat(getComputedStyle(ultra).getPropertyValue('--fig-gap')) || 0
-  const vw = parseFloat(ultra.style.getPropertyValue('--vw'))
-  const vh = parseFloat(ultra.style.getPropertyValue('--vh'))
+  const figGap = parseFloat(getComputedStyle(figure).getPropertyValue('--fig-gap')) || 0
+  const vw = parseFloat(figure.style.getPropertyValue('--vw'))
+  const vh = parseFloat(figure.style.getPropertyValue('--vh'))
   if (!vw || !vh) return
   const narrow = window.matchMedia('(max-width: 860px)').matches
   const free = narrow
@@ -474,7 +485,8 @@ onUnmounted(() => fitObserver?.disconnect())
 }
 
 .card[data-id='ultra'] .copy,
-.card[data-id='focus'] .copy {
+.card[data-id='focus'] .copy,
+.card[data-id='fun'] .copy {
   width: max-content;
   max-width: none;
 }
@@ -490,7 +502,8 @@ onUnmounted(() => fitObserver?.disconnect())
 }
 
 .card[data-id='ultra'] .stack,
-.card[data-id='focus'] .stack {
+.card[data-id='focus'] .stack,
+.card[data-id='fun'] .stack {
   width: 0;
   min-width: 100%;
 }
@@ -751,7 +764,8 @@ onUnmounted(() => fitObserver?.disconnect())
 
   .copy,
   .card[data-id='ultra'] .copy,
-  .card[data-id='focus'] .copy {
+  .card[data-id='focus'] .copy,
+  .card[data-id='fun'] .copy {
     grid-column: 1 / -1;
     grid-row: 1;
     width: 100%;
@@ -761,7 +775,8 @@ onUnmounted(() => fitObserver?.disconnect())
 
   .stack,
   .card[data-id='ultra'] .stack,
-  .card[data-id='focus'] .stack {
+  .card[data-id='focus'] .stack,
+  .card[data-id='fun'] .stack {
     width: 100%;
     min-width: 0;
     max-width: none;

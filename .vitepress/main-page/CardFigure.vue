@@ -45,6 +45,16 @@
     alt=""
   />
   <svg
+    v-else-if="kind === 'fun'"
+    class="fig mark fun"
+    viewBox="0 0 496 300"
+    style="--vw: 496; --vh: 300"
+    preserveAspectRatio="xMidYMid meet"
+    aria-hidden="true"
+  >
+    <path :d="funD" fill="currentColor" fill-rule="evenodd" />
+  </svg>
+  <svg
     v-else
     class="fig lf"
     :class="[kind, { run }]"
@@ -87,14 +97,16 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue'
 import markRaw from './bugfix-mark.svg?raw'
+import funMarkRaw from './fun-mark.svg?raw'
 
-const props = defineProps<{ kind: 'track' | 'focus' | 'ultra' | 'bugfix' | 'honest' | 'aktiv'; run: boolean }>()
+const props = defineProps<{ kind: 'track' | 'focus' | 'ultra' | 'fun' | 'bugfix' | 'honest' | 'aktiv'; run: boolean }>()
 
 const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
 const gradId = 'fg' + uid
 const maskId = 'fm' + uid
 
 const markD = (markRaw.match(/d="([^"]+)"/) || ['', ''])[1]
+const funD = (funMarkRaw.match(/d="([^"]+)"/) || ['', ''])[1]
 
 type PlaneKey = 'h' | 'm' | 's'
 const PLANE: Record<PlaneKey, string> = {
@@ -244,7 +256,8 @@ const settleAt = sprayClock + 40
 
 .fig.lf,
 .fig.spray,
-.fig.key {
+.fig.key,
+.fig.mark {
   aspect-ratio: var(--vw) / var(--vh);
   width: calc(var(--fig-h, 140px) * var(--vw) / var(--vh));
   max-width: none;
