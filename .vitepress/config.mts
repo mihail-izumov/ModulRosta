@@ -10,7 +10,7 @@ const HOME_OG_TITLE = 'Доступные цифровые системы'
 const HOME_OG_DESCRIPTION =
   'Ваш партнер по технологиям. Помогаем бизнесу с высоким потенциалом обрести ясность, построить автономную систему управления и выйти на траекторию устойчивого роста.'
 const HOME_OG_URL = 'https://gderost.ru/'
-const HOME_OG_IMAGE = 'https://gderost.ru/og-share-v2.png'
+const HOME_OG_IMAGE = 'https://gderost.ru/og-share-v3.jpg'
 const HOME_META_DESCRIPTION = HOME_OG_DESCRIPTION
 
 function escapeHtmlAttr(value: string): string {
@@ -60,9 +60,9 @@ function homeOpenGraphHead(): string {
     `<meta property="og:description" content="${HOME_OG_DESCRIPTION}" />`,
     `<meta property="og:url" content="${HOME_OG_URL}" />`,
     `<meta property="og:image" content="${HOME_OG_IMAGE}" />`,
-    '<meta property="og:image:type" content="image/png" />',
-    '<meta property="og:image:width" content="512" />',
-    '<meta property="og:image:height" content="512" />',
+    '<meta property="og:image:type" content="image/jpeg" />',
+    '<meta property="og:image:width" content="1024" />',
+    '<meta property="og:image:height" content="1024" />',
     '<meta property="og:locale" content="ru_RU" />',
   ].join('\n    ')
 }
