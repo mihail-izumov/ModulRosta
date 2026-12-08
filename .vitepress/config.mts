@@ -4,6 +4,7 @@ import { prefixPublicAssets } from './prefix-assets.mjs'
 
 const { version } = pkg
 const siteBase = '/'
+const SITE_FAVICON = `${siteBase}favicon.png`
 
 const HOME_OG_SITE_NAME = 'Модуль Роста'
 const HOME_OG_TITLE = 'Доступные цифровые системы'
@@ -32,7 +33,8 @@ function buildLeanHomeHtml(code: string): string {
 <html lang="ru" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/runscale_icon_2026.svg" />
+    <link rel="icon" type="image/png" href="${SITE_FAVICON}" />
+    <link rel="apple-touch-icon" href="${SITE_FAVICON}" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="${desc}" />
     ${homeOpenGraphHead()}
@@ -78,7 +80,8 @@ export default defineConfig({
     },
   },
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${siteBase}runscale_icon_2026.svg` }],
+    ['link', { rel: 'icon', type: 'image/png', href: SITE_FAVICON }],
+    ['link', { rel: 'apple-touch-icon', href: SITE_FAVICON }],
     ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
