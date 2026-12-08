@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { defineConfig, DefaultTheme } from 'vitepress'
 import pkg from '../package.json' with { type: 'json' }
 import { prefixPublicAssets } from './prefix-assets.mjs'
@@ -9,7 +11,11 @@ const HOME_OG_SITE_NAME = 'Модуль Роста'
 const HOME_OG_TITLE = 'Доступные цифровые системы'
 const HOME_OG_DESCRIPTION =
   'Ваш партнер по технологиям. Помогаем бизнесу с высоким потенциалом обрести ясность, построить автономную систему управления и выйти на траекторию устойчивого роста.'
-const HOME_OG_URL = 'https://gderost.ru/'
+/** ?tg=1 и /home/ — адреса вне «битого» кэша Telegram для голого /. */
+const HOME_OG_SHARE_QUERY = 'tg=1'
+const HOME_OG_URL = `https://gderost.ru/?${HOME_OG_SHARE_QUERY}`
+const HOME_OG_MIRROR_PATH = '/home/'
+const HOME_OG_MIRROR_URL = `https://gderost.ru${HOME_OG_MIRROR_PATH}`
 const HOME_OG_IMAGE = 'https://gderost.ru/og-share-v2.png'
 const HOME_META_DESCRIPTION = HOME_OG_DESCRIPTION
 
@@ -43,6 +49,7 @@ function buildLeanHomeHtml(code: string): string {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Noto+Sans+Mono:wght@400;500;600;700&amp;display=swap" />
   </head>
   <body>${teleports}
+    <script>if(location.pathname==='/'&&!location.search)location.replace('/?${HOME_OG_SHARE_QUERY}'+location.hash)<\/script>
     ${appDiv}
     ${vpData}
     <script type="module" src="${appScript}"><\/script>
@@ -93,6 +100,16 @@ export default defineConfig({
   transformHtml(code, _id, { pageData }) {
     if (pageData.relativePath === 'index.md') return buildLeanHomeHtml(code)
     return code.replace('<html lang="en-US"', '<html lang="ru"')
+  },
+  buildEnd(siteConfig) {
+    const outDir = siteConfig.outDir ?? '.vitepress/dist'
+    const indexPath = path.join(outDir, 'index.html')
+    if (!fs.existsSync(indexPath)) return
+    const html = fs.readFileSync(indexPath, 'utf8')
+    const mirrorDir = path.join(outDir, 'home')
+    const mirrorHtml = html.replaceAll(HOME_OG_URL, HOME_OG_MIRROR_URL)
+    fs.mkdirSync(mirrorDir, { recursive: true })
+    fs.writeFileSync(path.join(mirrorDir, 'index.html'), mirrorHtml)
   },
   themeConfig: {
     logo: { src: '/runscale_logo_2026_2.svg', alt: 'Модуль Роста' },

@@ -1,3 +1,7 @@
+if (location.pathname === '/' && !location.search) {
+  location.replace('/?tg=1' + location.hash);
+}
+
 window.plausible =
   window.plausible ||
   function () {
