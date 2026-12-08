@@ -5,6 +5,34 @@ import { prefixPublicAssets } from './prefix-assets.mjs'
 const { version } = pkg
 const siteBase = '/'
 
+const HOME_OG_SITE_NAME = 'Модуль Роста'
+const HOME_OG_TITLE = 'Доступные цифровые системы'
+const HOME_OG_DESCRIPTION =
+  'Ваш партнер по технологиям. Помогаем бизнесу с высоким потенциалом обрести ясность, построить автономную систему управления и выйти на траекторию устойчивого роста.'
+const HOME_OG_URL = 'https://gderost.ru/'
+const HOME_OG_IMAGE = 'https://gderost.ru/og-icon.png'
+
+function homeOpenGraphHead(): string {
+  return [
+    '<meta property="og:type" content="website">',
+    `<meta property="og:site_name" content="${HOME_OG_SITE_NAME}">`,
+    `<meta property="og:title" content="${HOME_OG_TITLE}">`,
+    `<meta property="og:description" content="${HOME_OG_DESCRIPTION}">`,
+    `<meta property="og:url" content="${HOME_OG_URL}">`,
+    `<meta property="og:image" content="${HOME_OG_IMAGE}">`,
+    `<meta property="og:image:secure_url" content="${HOME_OG_IMAGE}">`,
+    '<meta property="og:image:type" content="image/png">',
+    '<meta property="og:image:width" content="512">',
+    '<meta property="og:image:height" content="512">',
+    `<meta property="og:image:alt" content="${HOME_OG_SITE_NAME}">`,
+    '<meta property="og:locale" content="ru_RU">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${HOME_OG_TITLE}">`,
+    `<meta name="twitter:description" content="${HOME_OG_DESCRIPTION}">`,
+    `<meta name="twitter:image" content="${HOME_OG_IMAGE}">`,
+  ].join('\n    ')
+}
+
 export default defineConfig({
   title: 'Модуль Роста',
   appearance: 'force-dark',
@@ -355,6 +383,10 @@ export default defineConfig({
   vite: { plugins: [prefixPublicAssets()] },
   outDir: '.vitepress/dist',
   description: 'Находим то, что другие упускают.',
+  transformHtml(code, _id, { pageData }) {
+    if (pageData.relativePath !== 'index.md') return
+    return code.replace(/<head>\s*\n/, `<head>\n    ${homeOpenGraphHead()}\n`)
+  },
   themeConfig: {
     logo: { src: '/runscale_logo_2026_2.svg', alt: 'Модуль Роста' },
     siteTitle: false,
